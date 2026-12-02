@@ -33,8 +33,7 @@ async def lifespan(app: FastAPI):
     logger.info("Database ready. WAF mode: %s", settings.waf_mode)
     yield
     logger.info("AI-WAF backend shutting down.")
-
-
+       
 app = FastAPI(
     title="AI-Powered WAF",
     description=(
@@ -42,6 +41,11 @@ app = FastAPI(
         "Protects the local /demo/* application. "
         "Does NOT protect external websites."
     ),
+    docs_url="/docs",
+    redoc_url="/redoc",
+    openapi_url="/openapi.json"
+)
+
     version="1.0.0",
     lifespan=lifespan,
     docs_url="/api/docs",
